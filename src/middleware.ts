@@ -8,8 +8,10 @@ export function middleware(request: NextRequest) {
   const blockedPaths = ["/auth", "/dashboard", "/print"];
   
   if (blockedPaths.some((path) => pathname.startsWith(path))) {
-    // Rewrite to a 404 page
-    return NextResponse.rewrite(new URL("/404", request.url));
+    // Return a proper 404 response
+    const url = request.nextUrl.clone();
+    url.pathname = "/404";
+    return NextResponse.rewrite(url, { status: 404 });
   }
 
   return NextResponse.next();
