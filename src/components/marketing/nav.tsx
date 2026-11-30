@@ -70,16 +70,7 @@ export function MarketingNav() {
 
         <div className="hidden items-center gap-2.5 lg:flex">
           <Link
-            href="/auth/sign-in"
-            className={cn(
-              "inline-flex h-10 items-center justify-center rounded-[10px] px-4 text-[12.5px] font-semibold transition-all duration-200",
-              purple ? "text-white/80 hover:bg-white/10 hover:text-white" : "text-ink/75 hover:bg-line-soft",
-            )}
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/auth/sign-up"
+            href="/request-demo"
             className={buttonClass(
               "primary",
               "md",
@@ -88,7 +79,7 @@ export function MarketingNav() {
                 : "",
             )}
           >
-            Get started
+            Request Demo
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -132,20 +123,9 @@ export function MarketingNav() {
               </a>
             ))}
           </nav>
-          <div className="mt-4 grid gap-2">
+          <div className="mt-4">
             <Link
-              href="/auth/sign-in"
-              className={buttonClass(
-                "secondary",
-                "lg",
-                purple ? "border-white/25 bg-white/5 text-white hover:border-white/40 hover:bg-white/10" : "",
-              )}
-              onClick={() => setOpen(false)}
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/auth/sign-up"
+              href="/request-demo"
               className={buttonClass(
                 "primary",
                 "lg",
@@ -153,7 +133,7 @@ export function MarketingNav() {
               )}
               onClick={() => setOpen(false)}
             >
-              Get started
+              Request Demo
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

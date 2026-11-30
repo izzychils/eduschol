@@ -153,8 +153,8 @@ export function Faq() {
               Still deciding? Open the sample school and try the exact flow your team would use
               on a Monday morning.
             </p>
-            <Link href="/auth/sign-in" className={buttonClass("soft", "md", "mt-6")}>
-              Open the sample school
+            <Link href="/request-demo" className={buttonClass("soft", "md", "mt-6")}>
+              Request a Demo
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Reveal>
@@ -236,21 +236,15 @@ export function ClosingCta() {
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/auth/sign-up"
+                  href="/request-demo"
                   className={buttonClass(
                     "secondary",
                     "lg",
                     "border-transparent bg-white text-brand-ink hover:bg-white",
                   )}
                 >
-                  Create a school workspace
+                  Request Demo
                   <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/auth/sign-in"
-                  className={buttonClass("ghost", "lg", "border border-white/25 text-white hover:bg-white/10")}
-                >
-                  Explore the demo
                 </Link>
               </div>
               <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
@@ -289,10 +283,10 @@ const footerCols = [
     ],
   },
   {
-    title: "Access",
+    title: "Company",
     links: [
-      { label: "Sign in", href: "/auth/sign-in" },
-      { label: "Create workspace", href: "/auth/sign-up" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
       // { label: "Company Verification", href: "/verify" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
@@ -370,8 +364,8 @@ export function Footer() {
           </div>
           <div className="flex items-center gap-4 text-[11px] text-muted">
             <span>Frontend demo, data stays in this browser</span>
-            <Link href="/auth/sign-up" className="inline-flex items-center gap-1 font-semibold text-brand">
-              Get started
+            <Link href="/request-demo" className="inline-flex items-center gap-1 font-semibold text-brand">
+              Request Demo
               <ArrowUpRight className="h-3 w-3" />
             </Link>
           </div>

@@ -41,26 +41,15 @@ export function Hero() {
         <Reveal delay={220}>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href="/auth/sign-up"
+              href="/request-demo"
               className={buttonClass(
                 "primary",
                 "lg",
                 "bg-white text-brand-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] hover:bg-white/90",
               )}
             >
-              Start free
+              Request Demo
               <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/auth/sign-in"
-              className={buttonClass(
-                "secondary",
-                "lg",
-                "border-white/25 bg-white/5 text-white hover:border-white/40 hover:bg-white/10",
-              )}
-            >
-              <PlayCircle className="h-4 w-4" />
-              Open the live demo
             </Link>
           </div>
         </Reveal>
