@@ -1,9 +1,9 @@
 import { pageMetadata } from "@/lib/metadata";
 import { MarketingNav } from "@/components/marketing/nav";
 import { Hero } from "@/components/marketing/hero";
-import { Features, Roles, StatsBand, TrustMarquee } from "@/components/marketing/sections";
+import { Features, Roles, StatsBand } from "@/components/marketing/sections";
 import { AiSection } from "@/components/marketing/ai-section";
-import { ClosingCta, Faq, Footer, Stories } from "@/components/marketing/closing";
+import { ClosingCta, Faq, Footer } from "@/components/marketing/closing";
 
 export const metadata = pageMetadata({
   title: "Eduschol. The operating system for schools that think ahead.",
@@ -18,12 +18,10 @@ export default function HomePage() {
       <MarketingNav />
       <main>
         <Hero />
-        <TrustMarquee />
         <StatsBand />
         <Features />
         <AiSection />
         <Roles />
-        <Stories />
         <Faq />
         <ClosingCta />
       </main>

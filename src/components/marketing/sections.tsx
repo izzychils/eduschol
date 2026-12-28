@@ -16,44 +16,6 @@ import { Avatar, Badge } from "@/components/ui/surface";
 import { Reveal, CountUp } from "./reveal";
 import { cn } from "@/lib/utils";
 
-const schools = [
-  "Greenfield Academy",
-  "Hillcrest Prep",
-  "Aurora College",
-  "Crescent International",
-  "Riverside Montessori",
-  "Kingsfield School",
-];
-
-export function TrustMarquee() {
-  return (
-    <section className="border-b border-line bg-white py-9">
-      <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-        <p className="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
-          Built for schools like these
-        </p>
-        <div className="relative mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-          <div className="marquee-track items-center gap-10 sm:gap-14">
-            {[...schools, ...schools].map((school, index) => (
-              <div
-                key={`${school}-${index}`}
-                className="flex shrink-0 items-center gap-2.5 whitespace-nowrap"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-soft">
-                  <GraduationCap className="h-3.5 w-3.5 text-brand" />
-                </span>
-                <span className="font-display text-[15px] font-bold tracking-[-0.03em] text-ink/45">
-                  {school}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const stats = [
   { value: 12, suffix: "", label: "modules", copy: "One login from admissions to transport." },
   { value: 3, suffix: "", label: "portals", copy: "Admin, teacher and parent, each purpose built." },
