@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Bell, Calendar, CreditCard, FileText, GraduationCap, Shield, Smartphone, Users } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageLanding, SectionBlock, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Portals",
+  path: "/portals",
   description:
     "Role-based access for parents, teachers, students and administrators. Everyone sees what they need, nothing they should not.",
-};
+});
 
 export default function PortalsPage() {
   return (
@@ -223,14 +224,14 @@ export default function PortalsPage() {
             </h3>
             <p className="mt-2 text-[12px] leading-relaxed text-muted">
               The demonstration workspace includes sample accounts for a parent, teacher, student and
-              administrator. Switch between roles to see how each portal presents the same underlying
+              administrator. In a demo we switch between roles to show how each portal presents the same underlying
               data.
             </p>
             <Link
-              href="/auth/sign-in"
+              href="/request-demo"
               className="mt-4 inline-flex h-10 items-center justify-center rounded-[10px] border-2 border-brand px-5 text-[12.5px] font-semibold text-brand transition-all hover:bg-brand hover:text-white"
             >
-              Explore the demo
+              Request a demo
             </Link>
           </div>
         </div>

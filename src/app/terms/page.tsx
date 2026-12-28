@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageLanding, SectionBlock, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service",
-  description: `The terms that apply to using ${site.name}, a school management product from ${site.company}.`,
-};
+  path: "/terms",
+  description: `The terms that apply to using ${site.name}, a school management system.`,
+});
 
 export default function TermsPage() {
   return (
@@ -13,7 +14,7 @@ export default function TermsPage() {
       eyebrow="Terms of Service"
       title="What you can expect from us,"
       accent="and what we expect from you."
-      intro={`These terms govern your use of ${site.name}, a school operating system from ${site.company}. By using the site you accept them.`}
+      intro={`These terms govern your use of ${site.name}, a school operating system. By using the site you accept them.`}
       meta={`Last updated ${site.lastUpdated}`}
     >
       <SectionBlock title="Who you are agreeing with">
@@ -23,11 +24,11 @@ export default function TermsPage() {
         </p>
       </SectionBlock>
 
-      <SectionBlock title="This is a demonstration build">
+      <SectionBlock title="What is available today">
         <p>
-          The current site is a frontend demo with no backend. The sample school, any records you
-          create, invoices and announcements live only in your browser and disappear if you clear
-          site data. No fee is charged and no service obligation is created by using the demo.
+          The website is live and the workspace is open by demo request. The sample school, any
+          records you create, invoices and announcements live only in your browser and disappear if
+          you clear site data. No fee is charged for a demo.
         </p>
       </SectionBlock>
 
@@ -35,7 +36,7 @@ export default function TermsPage() {
         <Bullets
           items={[
             "Use the site to evaluate Eduschol or to run your school's workspace.",
-            "Do not enter real student data into a demonstration workspace you do not control.",
+            "Do not enter real student data into a workspace you do not control.",
             "Do not attempt to disrupt, reverse engineer or overload the site or its infrastructure.",
             "Do not copy the design, content or code into another product without permission.",
             "Do not use the site to misrepresent a school you do not represent.",
@@ -45,7 +46,7 @@ export default function TermsPage() {
 
       <SectionBlock title="Accounts and roles">
         <p>
-          Sign-in on this build is local to your browser. Where real accounts exist, the school is
+          Workspace accounts are local to your browser. The school is
           responsible for who it gives access to, for keeping credentials secure and for telling us
           promptly if access has been compromised. School administrators remain responsible for the
           accuracy of records and for obtaining any consent required from parents or guardians.
@@ -54,8 +55,8 @@ export default function TermsPage() {
 
       <SectionBlock title="Fees and payments">
         <p>
-          {site.name} does not process payments on this build and never stores card details. Fee
-          invoices shown in the demo are illustrative. Paid access is governed by a separate
+          {site.name} does not process payments and never stores card details. Fee invoices in the
+          workspace are records only. Paid access is governed by a separate
           written agreement with {site.company}.
         </p>
       </SectionBlock>
@@ -70,7 +71,7 @@ export default function TermsPage() {
 
       <SectionBlock title="Availability and changes">
         <p>
-          The demo is provided as is, without warranties of any kind. We may change, suspend or
+          {site.name} is provided as is, without warranties of any kind. We may change, suspend or
           withdraw it at any time. We may update these terms; the date at the top of this page will
           change when we do.
         </p>
@@ -79,7 +80,7 @@ export default function TermsPage() {
       <SectionBlock title="Limitation of liability">
         <p>
           To the extent the law allows, {site.company} is not liable for indirect or consequential
-          loss, lost profits or lost data arising from use of this demonstration. Nothing here
+          loss, lost profits or lost data arising from use of the site. Nothing here
           limits liability that cannot lawfully be limited.
         </p>
       </SectionBlock>
@@ -103,14 +104,6 @@ export default function TermsPage() {
           .
         </p>
       </SectionBlock>
-
-      <section className="rounded-xl border border-line bg-canvas p-4">
-        <p className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted/70">Demo note</p>
-        <p className="mt-2 text-[11px] leading-relaxed text-muted">
-          These terms cover a prototype build and are not legal advice. They should be reviewed by
-          a qualified lawyer before a production launch.
-        </p>
-      </section>
     </PageLanding>
   );
 }

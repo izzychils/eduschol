@@ -17,5 +17,7 @@ export const site = {
   phone: "+234 802 451 9080",
   address: "18 Adeola Odeku Street, Victoria Island, Lagos",
   location: "Victoria Island, Lagos, Nigeria",
-  lastUpdated: "4 November 2026",
+  /** Official company registration number. Shown on /verify once filled in. */
+  registrationNumber: "",
+  lastUpdated: "27 December 2026",
 } as const;

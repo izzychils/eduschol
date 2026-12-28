@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageLanding, SectionBlock } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
+  path: "/contact",
   description: `Contact ${site.company} about Eduschol - demos, onboarding a school, pricing or support.`,
-};
+});
 
 export default function ContactPage() {
   return (
@@ -15,7 +16,7 @@ export default function ContactPage() {
       title="Talk to the people who"
       accent="build the thing."
       intro="Tell us the size of your school and the part of the term that costs you the most time. That is usually enough to say whether Eduschol fits."
-      meta={`${site.companyLine} ${site.location}.`}
+      meta={site.location}
     >
       <div className="grid gap-3 sm:grid-cols-2">
         {[
@@ -64,8 +65,8 @@ export default function ContactPage() {
 
       <SectionBlock title="Before you write">
         <p>
-          This site is a frontend demonstration: the sample school and any records you create live
-          in your own browser and are never transmitted. If you email us, that message is read by{" "}
+          The sample school and any records created in the workspace live in your own browser and
+          are never transmitted. If you email us, that message is read by{" "}
           {site.company} and handled as described in the{" "}
           <a
             href="/privacy"

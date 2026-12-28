@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { BrainCircuit, FileText, MessageSquare, Shield, Sparkles, Users } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageLanding, SectionBlock, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Intelligence",
+  path: "/intelligence",
   description:
     "AI-powered academic assistant for drafting report comments, generating parent letters, analyzing class performance and answering administrative questions - all grounded in your school's actual records.",
-};
+});
 
 export default function IntelligencePage() {
   return (
@@ -159,18 +160,18 @@ export default function IntelligencePage() {
           </span>
           <div>
             <h3 className="text-[14px] font-bold tracking-[-0.01em] text-ink">
-              Try the intelligence layer in the sample school
+              See the intelligence layer in the sample school
             </h3>
             <p className="mt-2 text-[12px] leading-relaxed text-muted">
               The demonstration workspace includes a full term of attendance, results and fee records.
-              Log in and ask the assistant about class performance, attendance patterns or draft a
+              In a demo we ask the assistant about class performance, attendance patterns or draft a
               report comment.
             </p>
             <Link
-              href="/auth/sign-in"
+              href="/request-demo"
               className="mt-4 inline-flex h-10 items-center justify-center rounded-[10px] bg-brand px-5 text-[12.5px] font-semibold text-white shadow-[0_6px_20px_-8px_rgba(109,40,217,0.6)] transition-all hover:bg-brand-hover"
             >
-              Open sample school
+              Request a demo
             </Link>
           </div>
         </div>

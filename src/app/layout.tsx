@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,7 +26,7 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eduschol.online"),
+  metadataBase: new URL(site.url),
   title: "Eduschol. The operating system for schools that think ahead.",
   description:
     "Eduschol brings admissions, attendance, results, CBT, fees, staff, inventory and parent communication into one AI-native school platform that never invents a record.",
@@ -41,9 +42,6 @@ export const metadata: Metadata = {
     "report cards",
     "parent portal",
   ],
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -64,7 +62,7 @@ export const metadata: Metadata = {
     title: "Eduschol: the operating system for schools that think ahead",
     description:
       "One calm operating system for every part of your school, with an AI layer that works from real records.",
-    url: "https://eduschol.online",
+    url: site.url,
     siteName: "Eduschol",
     locale: "en_NG",
     type: "website",
@@ -82,9 +80,9 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://eduschol.online/#organization",
+      "@id": `${site.url}/#organization`,
       name: "Eduschol",
-      url: "https://eduschol.online",
+      url: site.url,
       email: "hello@eduschol.online",
       telephone: "+2348024519080",
       description:
@@ -98,10 +96,10 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://eduschol.online/#website",
-      url: "https://eduschol.online",
+      "@id": `${site.url}/#website`,
+      url: site.url,
       name: "Eduschol",
-      publisher: { "@id": "https://eduschol.online/#organization" },
+      publisher: { "@id": `${site.url}/#organization` },
       inLanguage: "en",
     },
     {
@@ -110,7 +108,7 @@ const structuredData = {
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "School management system",
       operatingSystem: "Web browser",
-      url: "https://eduschol.online",
+      url: site.url,
       description:
         "One AI-native school platform covering admissions, attendance, results, CBT, fees, staff records, inventory and parent communication.",
       featureList: [
@@ -118,7 +116,7 @@ const structuredData = {
         "Attendance tracking",
         "Results and report cards",
         "CBT exams",
-        "School fees and payments",
+        "School fees and invoices",
         "Staff records",
         "Parent communication",
         "AI assistant grounded in school records",

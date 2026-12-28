@@ -89,6 +89,12 @@ export function PageLanding({
                     Contact
                   </Link>
                   <Link
+                    href="/verify"
+                    className="text-[12px] text-muted transition-colors hover:text-brand"
+                  >
+                    Company Verification
+                  </Link>
+                  <Link
                     href="/privacy"
                     className="text-[12px] text-muted transition-colors hover:text-brand"
                   >

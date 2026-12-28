@@ -365,7 +365,7 @@ const features = [
   {
     icon: Globe2,
     title: "A school website you are proud of",
-    copy: "Publish a clean public site and a parent portal without hiring another agency.",
+    copy: "Planned next: a clean public site beside the parent portal, without hiring another agency.",
     visual: <WebsiteVisual />,
   },
 ];

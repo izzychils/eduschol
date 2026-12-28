@@ -1,46 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
+import { liveProducts, plannedFeatures } from "@/lib/products";
 import { site } from "@/lib/site";
-import { PageLanding, SectionBlock } from "@/components/marketing/page-shell";
+import { PageLanding, SectionBlock, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Products",
+  path: "/products",
   description:
     "The Eduschol modules: admissions, attendance, results and CBT, fees, staff records and the parent portal.",
-};
-
-const modules = [
-  {
-    name: "Admissions",
-    audience: "For the front office",
-    copy: "Applications, offers, enrolment and class placement in one flow. An admitted student becomes a full record instead of a row in a spreadsheet.",
-  },
-  {
-    name: "Attendance",
-    audience: "For form teachers",
-    copy: "One-hand roll call per class, per day. Absences roll up into the term summary a parent sees, with no separate register to reconcile.",
-  },
-  {
-    name: "Results and CBT",
-    audience: "For academic staff",
-    copy: "Scores are entered once per subject and assessment. Eduschol totals them, assigns grades on your scale, ranks the class, and lays out a printable report sheet for review.",
-  },
-  {
-    name: "Fees and billing",
-    audience: "For the bursary",
-    copy: "Invoices, payments and balances against the student record, so term-end reconciliation is a report rather than three days of matching.",
-  },
-  {
-    name: "Staff and roles",
-    audience: "For administrators",
-    copy: "Staff records, departments and role-based access. Teachers see their classes; payroll and whole-school finance stay with the bursar and head.",
-  },
-  {
-    name: "Parent portal",
-    audience: "For guardians",
-    copy: "Attendance, invoices and published results for their own children only, readable on a phone in four taps.",
-  },
-];
+});
 
 export default function ProductsPage() {
   return (
@@ -49,10 +18,10 @@ export default function ProductsPage() {
       title="Six modules,"
       accent="one record of truth."
       intro="Every Eduschol module reads and writes the same student record. You can adopt them together or start with admissions and grow into results and fees."
-      meta={`${site.companyLine} Sample school included.`}
+      meta="Open by demo request. Sample school included."
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        {modules.map((module) => (
+        {liveProducts.map((module) => (
           <div key={module.name} className="rounded-[18px] border border-line bg-canvas p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-[15px] font-bold tracking-[-0.02em] text-ink">{module.name}</h2>
@@ -64,6 +33,10 @@ export default function ProductsPage() {
           </div>
         ))}
       </div>
+
+      <SectionBlock title="Planned, not yet available">
+        <Bullets items={plannedFeatures} />
+      </SectionBlock>
 
       <SectionBlock title="Who Eduschol serves">
         <p>
@@ -82,12 +55,12 @@ export default function ProductsPage() {
       </SectionBlock>
 
       <p>
-        Ready to try it?{" "}
+        Ready to see it?{" "}
         <Link
-          href="/auth/sign-in"
+          href="/request-demo"
           className="font-semibold text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
         >
-          Open the sample school
+          Request a demo of the sample school
         </Link>{" "}
         or{" "}
         <Link

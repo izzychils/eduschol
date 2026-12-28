@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { PageLanding, SectionBlock, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
+  path: "/about",
   description:
-    "Eduschol is a school management system: admissions, attendance, results, CBT, fees and parent communication in one workspace.", // "Eduschol is a school management system from Ivents: admissions, attendance, results, CBT, fees and parent communication in one workspace.",
-};
+    "Eduschol is a school management system: admissions, attendance, results, CBT, fees and parent communication in one workspace.",
+});
 
 export default function AboutPage() {
   return (
@@ -15,8 +16,8 @@ export default function AboutPage() {
       eyebrow="About"
       title="School software that keeps"
       accent="the record straight."
-      intro={`Eduschol is a school operating system from ${site.company}. It holds admissions, attendance, results, CBT, fees, staff and parents in one place, so the office stops reconciling four versions of the same student.`}
-      meta={`${site.companyLine} ${site.location}.`}
+      intro={`Eduschol is a school operating system built in Lagos. It holds admissions, attendance, results, CBT, fees, staff and parents in one place, so the office stops reconciling four versions of the same student.`}
+      meta={`${site.location}. Open by demo request.`}
     >
       <SectionBlock title="What Eduschol does">
         <p>
@@ -56,16 +57,16 @@ export default function AboutPage() {
           not see payroll or whole-school finance, and parents see only their own children.
         </p>
         <p>
-          This build is a frontend demonstration. Accounts, records, payments and announcements
-          live in your browser through local storage and are seeded with a realistic school.
-          Nothing is sent anywhere.
+          The website is live and the workspace is open by demo request while public sign-up is
+          closed. Accounts, records, payments and announcements in the workspace live in your own
+          browser and start from a sample school. Nothing is sent anywhere.
         </p>
       </SectionBlock>
 
       <SectionBlock title="Who builds it">
         <p>
-          {site.companyLine} Eduschol is built in {site.location}. For commercial enquiries,
-          onboarding a school, or a question about the demo, write to{" "}
+          Eduschol is built in {site.location}. For commercial enquiries, onboarding a school, or a
+          question about the demo, write to{" "}
           <a
             className="font-semibold text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
             href={`mailto:${site.email}`}

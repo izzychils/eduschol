@@ -126,7 +126,7 @@ const questions = [
   },
   {
     q: "Where is the data stored today?",
-    a: "This build is a complete frontend: accounts, records, payments and announcements live in the browser through localStorage, seeded with a realistic school. The data layer is isolated, so a server can replace it without changing a single screen. Nothing is sent anywhere.",
+    a: "In your own browser. Accounts, records, payments and announcements stay on the device you used, starting from a sample school, and nothing is sent anywhere. One shared school record across devices is planned and not available yet.",
   },
   {
     q: "Does it work on a phone?",
@@ -270,13 +270,13 @@ const footerCols = [
       { label: "About", href: "/about" },
       { label: "Products", href: "/products" },
       { label: "Contact", href: "/contact" },
-      { label: "Questions", href: "/questions" },
+      { label: "Questions", href: "/#questions" },
     ],
   },
   {
     title: "Modules",
     links: [
-      { label: "Admissions", href: "/product" },
+      { label: "Admissions", href: "/products" },
       { label: "Attendance", href: "/products" },
       { label: "Results and CBT", href: "/products" },
       { label: "Fees", href: "/products" },
@@ -287,7 +287,7 @@ const footerCols = [
     links: [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
-      // { label: "Company Verification", href: "/verify" },
+      { label: "Company Verification", href: "/verify" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
     ],
@@ -363,7 +363,7 @@ export function Footer() {
             </span>
           </div>
           <div className="flex items-center gap-4 text-[11px] text-muted">
-            <span>Frontend demo, data stays in this browser</span>
+            <span>Workspace records stay in your browser</span>
             <Link href="/request-demo" className="inline-flex items-center gap-1 font-semibold text-brand">
               Request Demo
               <ArrowUpRight className="h-3 w-3" />

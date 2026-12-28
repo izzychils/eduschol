@@ -1,152 +1,105 @@
-/* import { Metadata } from "next";
-import { MarketingNav } from "@/components/marketing/nav";
-import { Footer } from "@/components/marketing/closing";
-import { VerificationCard } from "@/components/verification-card";
+import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
+import { liveProducts, plannedFeatures } from "@/lib/products";
 import { site } from "@/lib/site";
-import { Reveal } from "@/components/marketing/reveal";
+import { PageLanding, SectionBlock, Bullets } from "@/components/marketing/page-shell";
 
-export const metadata: Metadata = {
-  title: "Company Verification | Eduschol",
+export const metadata = pageMetadata({
+  title: "Company Verification",
   description:
-    "Verify Eduschol's official registration and company details. Confirm the authenticity of our platform and services.",
-};
+    "Official company information for Eduschol: name, website, business email, location, products and current development stage.",
+  path: "/verify",
+});
+
+const linkClass =
+  "font-semibold text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand";
+
+const details: { label: string; value: string; href?: string }[] = [
+  { label: "Company name", value: site.company },
+  ...(site.registrationNumber
+    ? [{ label: "Registration number", value: site.registrationNumber }]
+    : []),
+  { label: "Product", value: `${site.name}, a school management system` },
+  { label: "Official website", value: site.url, href: site.url },
+  { label: "Business email", value: site.email, href: `mailto:${site.email}` },
+  { label: "Location", value: site.location },
+  { label: "Development stage", value: "Website live. Workspace open by demo request." },
+];
 
 export default function VerifyPage() {
   return (
-    <div className="min-h-screen bg-canvas">
-      <MarketingNav />
-      
-      <main>
-        {/* Hero Section *\/}
-        <section className="border-b border-line bg-white py-16 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-            <div className="mx-auto max-w-[720px] text-center">
-              <Reveal>
-                <p className="eyebrow">Verification</p>
-                <h1 className="mt-3 text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-ink">
-                  Confirm Official Registration
-                </h1>
-                <p className="mx-auto mt-5 max-w-[560px] text-[13.5px] leading-relaxed text-muted">
-                  Verify the authenticity of Eduschol and confirm official company
-                  registration details. Enter a registration ID below to view
-                  verification status.
-                </p>
-              </Reveal>
+    <PageLanding
+      eyebrow="Company Verification"
+      title="Official Eduschol"
+      accent="company information."
+      intro="Use this page to confirm who Eduschol is, how to reach us, what the product does and which parts of it are available today."
+      meta={`Last updated ${site.lastUpdated}`}
+    >
+      <SectionBlock title="Company details">
+        <dl className="grid gap-3 sm:grid-cols-2">
+          {details.map((item) => (
+            <div key={item.label} className="rounded-[18px] border border-line bg-canvas p-4">
+              <dt className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted/70">
+                {item.label}
+              </dt>
+              <dd className="mt-1 break-words text-[12.5px] font-semibold text-ink">
+                {item.href ? (
+                  <a href={item.href} className="transition-colors hover:text-brand">
+                    {item.value}
+                  </a>
+                ) : (
+                  item.value
+                )}
+              </dd>
             </div>
-          </div>
-        </section>
+          ))}
+        </dl>
+      </SectionBlock>
 
-        {/* Verification Card *\/}
-        <section className="bg-canvas py-16 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-            <Reveal>
-              <VerificationCard />
-            </Reveal>
-          </div>
-        </section>
+      <SectionBlock title="What Eduschol does">
+        <p>{site.description}</p>
+        <p>
+          The workspace runs in a web browser, with nothing to install, and comes with a sample
+          school. Public sign-up is closed for now:{" "}
+          <Link href="/request-demo" className={linkClass}>
+            request a demo
+          </Link>{" "}
+          to see it.
+        </p>
+      </SectionBlock>
 
-        {/* Info Section *\/}
-        <section className="border-t border-line bg-white py-16 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-            <Reveal>
-              <h2 className="mb-8 text-center text-[clamp(1.7rem,3vw,2.3rem)] font-extrabold tracking-[-0.04em] text-ink">
-                Why Verify?
-              </h2>
-            </Reveal>
-            <div className="grid gap-4 md:grid-cols-3">
-              <Reveal delay={80}>
-                <div className="hover-lift rounded-[22px] border border-line bg-canvas p-6">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand-soft text-brand">
-                    <svg
-                      className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                      />
-                    </svg>
-                  </div>
-                  <h3 className="mb-2 text-[14.5px] font-bold text-ink">
-                    Authenticity
-                  </h3>
-                  <p className="text-[12.5px] leading-relaxed text-muted">
-                    Confirm you're working with the official Eduschol platform
-                    and not an impersonator.
-                  </p>
-                </div>
-              </Reveal>
-              <Reveal delay={120}>
-                <div className="hover-lift rounded-[22px] border border-line bg-canvas p-6">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand-soft text-brand">
-                    <svg
-                      className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                      />
-                    </svg>
-                  </div>
-                  <h3 className="mb-2 text-[14.5px] font-bold text-ink">
-                    Trust
-                  </h3>
-                  <p className="text-[12.5px] leading-relaxed text-muted">
-                    Verify our registration details, operational status, and
-                    compliance certifications.
-                  </p>
-                </div>
-              </Reveal>
-              <Reveal delay={160}>
-                <div className="hover-lift rounded-[22px] border border-line bg-canvas p-6">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand-soft text-brand">
-                    <svg
-                      className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                      />
-                    </svg>
-                  </div>
-                  <h3 className="mb-2 text-[14.5px] font-bold text-ink">
-                    Transparency
-                  </h3>
-                  <p className="text-[12.5px] leading-relaxed text-muted">
-                    Access public records of our company registration and service
-                    offerings.
-                  </p>
-                </div>
-              </Reveal>
-            </div>
-            <p className="mt-8 text-center text-[11px] text-muted">
-              Last updated: {site.lastUpdated}
-            </p>
-          </div>
-        </section>
-      </main>
+      <SectionBlock title="Available by demo request">
+        <Bullets items={liveProducts.map((product) => `${product.name}: ${product.copy}`)} />
+      </SectionBlock>
 
-      <Footer />
-    </div>
+      <SectionBlock title="Planned, not yet available">
+        <Bullets items={plannedFeatures} />
+      </SectionBlock>
+
+      <SectionBlock title="How to confirm you are dealing with Eduschol">
+        <Bullets
+          items={[
+            `The official website is ${site.url}. The address without www redirects to it.`,
+            `The official business email is ${site.email}, on the same domain as the website.`,
+            "To check a message or an offer that uses our name, write to that address and ask us to confirm it.",
+          ]}
+        />
+      </SectionBlock>
+
+      <p>
+        <Link href="/about" className={linkClass}>
+          Read about Eduschol
+        </Link>
+        ,{" "}
+        <Link href="/products" className={linkClass}>
+          see the modules
+        </Link>{" "}
+        or{" "}
+        <Link href="/contact" className={linkClass}>
+          contact us
+        </Link>
+        .
+      </p>
+    </PageLanding>
   );
-}
- */
-
-// This page is temporarily disabled
-export default function VerifyPage() {
-  return null;
 }
